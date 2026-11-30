@@ -23,12 +23,7 @@ Organize suas músicas: duração total, tipo de lançamento e tracklist, tudo n
 - Atalhos: `Ctrl+S` exporta, `Ctrl+,` configurações, `U` selecionar arquivos
 
 ## Rodar localmente
-
-```bash
-npx serve .
-```
-
-Ou abra o `index.html` direto no navegador. O player funciona melhor servido de um servidor local simples.
+Abra o `index.html` direto no navegador. O player funciona melhor servido de um servidor local simples.
 
 ## Licença
 
