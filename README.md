@@ -2,6 +2,8 @@
 
 Organize suas músicas: duração total, tipo de lançamento e tracklist, tudo no navegador.
 
+Website: https://akiradv.github.io/spotifer/
+
 ## Como usar
 
 1. Arraste arquivos de áudio para a página (ou clique em **Selecionar arquivos**, ou cole com `Ctrl+V`)
@@ -22,8 +24,6 @@ Organize suas músicas: duração total, tipo de lançamento e tracklist, tudo n
 - Fundo ambiente criado a partir da capa
 - Atalhos: `Ctrl+S` exporta, `Ctrl+,` configurações, `U` selecionar arquivos
 
-## Rodar localmente
-Abra o `index.html` direto no navegador. O player funciona melhor servido de um servidor local simples.
 
 ## Licença
 
