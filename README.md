@@ -1,28 +1,35 @@
-# Spotifer 🎵
+# spotifer
 
-Um projetinho pessoal pra eu organizar minhas músicas, ver a duração e descobrir se é single, EP ou álbum.
+Organize suas músicas: duração total, tipo de lançamento e tracklist, tudo no navegador.
 
-Depois de 6 meses eu voltei aqui e atualizei, e pretendo atualizar mais.
-Tambem arrumei aquele bug chato de ter que fazer upload 2 vezes.
-Agora na **V2** tem um tema claro/escuro e mais firulas (porque eu merecia).
+## Como usar
 
-## O que dá pra fazer agora:
-+ Arrastar músicas ou selecionar pelos arquivos 
-- Ver a duração total e classificação automática (Single / EP / Álbum)
-+ Reordenar as faixas arrastando
-+ Renomear as músicas (clique duplo no nome)
-- Botões de ordenar por nome ou duração
-+ Tema claro e escuro (com botão de configurações)
-- O site lembra suas músicas mesmo se fechar (nos navegadores que suportam)
+1. Arraste arquivos de áudio para a página (ou clique em **Selecionar arquivos**, ou cole com `Ctrl+V`)
+2. O spotifer lê duração, título, artista e capa de cada arquivo (ID3) e monta a tracklist
+3. Dê um nome ao álbum, adicione a capa e reordene as faixas arrastando
+4. Exporte o JSON ou uma imagem da tracklist
 
-## Tecnologias
-- HTML, CSS e JavaScript
-+ Font Awesome pros ícones
-+ IndexedDB e localStorage pra guardar as coisas
+## Recursos
 
-## Melhorias futuras
-- Player de música integrado
-- Exportar página do álbum em um site HTML, bem bonitinho
----
+- Álbum salvo no navegador (localStorage + IndexedDB)
+- Player integrado com controles de mídia do sistema
+- Leitura de tags ID3 (título, artista, álbum e capa)
+- Importar pasta inteira, arrastar em qualquer lugar da página
+- Renomear faixa, remover faixa com desfazer (`Ctrl+Z`)
+- Buscar na tracklist, ordenar por nome ou duração
+- Exportar JSON (copiar ou baixar) e imagem PNG da tracklist
+- Tema claro/escuro e tema automático
+- Fundo ambiente criado a partir da capa
+- Atalhos: `Ctrl+S` exporta, `Ctrl+,` configurações, `U` selecionar arquivos
 
-Feito com ❤️ por [akiradv](https://github.com/akiradv)
+## Rodar localmente
+
+```bash
+npx serve .
+```
+
+Ou abra o `index.html` direto no navegador. O player funciona melhor servido de um servidor local simples.
+
+## Licença
+
+MIT

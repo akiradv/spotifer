@@ -1,138 +1,279 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spotifer - Seu Estúdio Musical</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#161310">
+  <meta name="description" content="Organize suas músicas: duração total, tipo de lançamento e tracklist, tudo no navegador.">
+  <title>spotifer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231db954'/%3E%3Cpath d='M8 13v6m5-11v16m6-13v10m5-8v6' stroke='%230c2113' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="utils.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <div class="background">
-        <div class="blur-overlay"></div>
+  <div class="ambient" id="ambient" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="spotifer, início">
+        <span class="brand-mark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3" /> <path d="M6 6v11" /> <path d="M10 3v18" /> <path d="M14 8v7" /> <path d="M18 5v13" /> <path d="M22 10v3" /></svg></span>
+        <span>spotifer</span>
+      </a>
+      <nav class="header-actions" aria-label="Preferências">
+        <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Ativar tema claro" title="Ativar tema claro">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg>
+        </button>
+        <span class="header-divider" aria-hidden="true"></span>
+        <button class="settings-button" id="settingsButton" type="button" aria-label="Configurações">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></svg>
+          <span>Configurações</span>
+        </button>
+      </nav>
     </div>
+  </header>
 
-    <div class="container">
-        <!-- Header -->
-<header class="header">
-    <div class="logo">
-        <i class="fas fa-music"></i>
-        <h1>Spotifer</h1>
-    </div>
-    <p class="subtitle">Seu Estúdio Musical Digital</p>
-    <!-- Botão de configurações -->
-    <button class="settings-btn" onclick="openSettings()" title="Configurações">
-        <i class="fas fa-cog"></i>
-    </button>
-</header>
-
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- Upload Section -->
-            <section class="upload-section">
-                <div class="glass-card upload-card">
-                    <div class="upload-area" id="uploadArea">
-                        <i class="fas fa-cloud-upload-alt"></i>
-                        <h3>Arraste suas músicas aqui</h3>
-                        <p>ou clique para selecionar arquivos</p>
-                        <input type="file" id="musicFiles" multiple accept="audio/*" style="display: none;">
-                        <button class="upload-btn" id="selectFilesBtn">
-                            Selecionar Arquivos
-                        </button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Album Info Section -->
-            <section class="album-section" id="albumSection" style="display: none;">
-                <div class="glass-card album-card">
-                    <div class="album-header">
-                        <div class="album-cover-container">
-                            <img id="albumCover" src="" alt="Capa do Álbum" class="album-cover">
-                            <button class="edit-cover-btn" onclick="changeCover()">
-                                <i class="fas fa-camera"></i>
-                            </button>
-                        </div>
-                        <div class="album-info">
-                            <input type="text" id="albumName" class="album-name-input" placeholder="Nome do Álbum" onchange="updateAlbumInfo()">
-                            <div class="album-type" id="albumType"></div>
-                            <div class="album-duration" id="albumDuration"></div>
-                            <div class="track-count" id="trackCount"></div>
-                        </div>
-                    </div>
-                    
-                    <!-- Tracklist -->
-                    <div class="tracklist-section">
-                        <h3>Tracklist</h3>
-                        <div class="tracklist" id="tracklist">
-                            <!-- Tracks will be populated here -->
-                        </div>
-                    </div>
-
-                    <!-- Actions -->
-                    <div class="album-actions">
-                        <button class="action-btn primary" onclick="exportAlbum()">
-                            <i class="fas fa-download"></i>
-                            Exportar Informações
-                        </button>
-                        <button class="action-btn secondary" onclick="clearAll()">
-                            <i class="fas fa-trash"></i>
-                            Limpar Tudo
-                        </button>
-                    </div>
-                </div>
-            </section>
-        </main>
-    </div>
-
-    <!-- Hidden file input for cover -->
-    <input type="file" id="coverFile" accept="image/*" style="display: none;" onchange="handleCoverChange(event)">
-
-<!-- Modal de Configurações -->
-<div class="modal-overlay" id="settingsModal" style="display: none;">
-    <div class="modal glass-card">
-        <div class="modal-header">
-            <h2>Configurações</h2>
-            <button class="modal-close" onclick="closeSettings()">
-                <i class="fas fa-times"></i>
-            </button>
+  <main class="workspace">
+    <section class="upload-section" aria-labelledby="uploadTitle">
+      <div class="dropzone" id="uploadArea">
+        <span class="upload-symbol"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg></span>
+        <div class="upload-copy">
+          <h1 id="uploadTitle">Adicionar músicas</h1>
+          <p id="uploadHint">Arraste os arquivos de áudio para cá.</p>
+          <p class="file-formats" id="uploadFormats">MP3, WAV, OGG, FLAC, M4A e AAC</p>
         </div>
-        <div class="modal-body">
-            <div class="setting-item">
-                <div class="setting-info">
-                    <h3>Modo de Tema</h3>
-                    <p>Alterna entre claro e escuro</p>
-                </div>
-                <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()">
-                    <i class="fas fa-moon"></i>
-                    <span class="toggle-text">Modo Escuro</span>
+        <button class="button button-secondary select-files" id="selectFilesBtn" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg>
+          <span>Selecionar arquivos</span>
+        </button>
+        <button class="folder-link" id="selectFolderBtn" type="button">ou selecionar uma pasta</button>
+        <div class="upload-progress" id="uploadProgress" hidden>
+          <progress id="fileProgress" value="0" max="100" aria-label="Leitura dos arquivos"></progress>
+        </div>
+      </div>
+      <input type="file" id="musicFiles" accept="audio/*,.mp3,.wav,.ogg,.flac,.m4a,.aac" multiple hidden>
+      <input type="file" id="folderFiles" webkitdirectory hidden>
+    </section>
+
+    <section class="album-panel" id="albumSection" aria-label="Informações do álbum">
+      <div class="album-content">
+        <div class="album-head">
+          <button class="cover-button" id="coverButton" type="button" title="Trocar capa" aria-label="Trocar capa do álbum">
+            <img class="album-cover" id="albumCover" alt="Capa do álbum" width="196" height="196" hidden>
+            <span class="cover-placeholder" id="coverPlaceholder" hidden>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" /> <circle cx="18" cy="16" r="3" /> <circle cx="6" cy="19" r="3" /></svg>
+              <span>Adicionar capa</span>
+            </span>
+            <span class="cover-edit" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></svg></span>
+          </button>
+          <div class="album-meta">
+            <div class="field-label-row">
+              <label class="field-label" for="albumName">Nome do álbum</label>
+            </div>
+            <input class="album-name" id="albumName" type="text" value="Meu Álbum" placeholder="Nome do álbum" maxlength="120" autocomplete="off" spellcheck="false">
+            <input class="album-artist" id="albumArtist" type="text" placeholder="Artista" maxlength="120" autocomplete="off" spellcheck="false" aria-label="Artista do álbum">
+            <span class="album-type" id="albumType">Single</span>
+            <dl class="album-stats">
+              <div class="stat">
+                <dt>Duração total</dt>
+                <dd><time id="albumDuration" datetime="PT0S">0:00</time></dd>
+              </div>
+              <div class="stat">
+                <dt>Faixas</dt>
+                <dd id="trackCount">0</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <section class="tracks-section" aria-labelledby="tracklistTitle">
+          <div class="tracklist-heading">
+            <h2 id="tracklistTitle">Tracklist</h2>
+            <div class="search-control">
+              <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg>
+              <input id="trackSearch" type="search" placeholder="Buscar faixa" aria-label="Buscar faixa">
+            </div>
+            <div class="sort-wrap">
+              <button class="sort-control" id="sortButton" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="sortMenu">
+                <svg class="icon sort-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 16 4 4 4-4" /> <path d="M7 20V4" /> <path d="M20 8h-5" /> <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10" /> <path d="M15 14h5l-5 6h5" /></svg>
+                <span id="sortLabel">Ordem original</span>
+                <svg class="icon select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </button>
+              <div class="sort-menu" id="sortMenu" role="menu" aria-label="Ordenar faixas" hidden>
+                <button type="button" class="sort-option" role="menuitemradio" aria-checked="true" data-sort="original">
+                  <span>Ordem original</span>
+                  <svg class="icon sort-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
                 </button>
+                <button type="button" class="sort-option" role="menuitemradio" aria-checked="false" data-sort="name">
+                  <span>Nome de A a Z</span>
+                  <svg class="icon sort-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                </button>
+                <button type="button" class="sort-option" role="menuitemradio" aria-checked="false" data-sort="duration">
+                  <span>Maior duração</span>
+                  <svg class="icon sort-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                </button>
+              </div>
             </div>
-            <div class="setting-item">
-                <div class="setting-info">
-                    <h3>Versão</h3>
-                    <p>v2.0.0</p>
-                </div>
-                <span class="badge">Beta</span>
-            </div>
-            <div class="setting-item">
-                <div class="setting-info">
-                    <h3>Desenvolvedor</h3>
-                    <p>Akiradv</p>
-                </div>
-                <a href="https://github.com/akiradv" target="_blank" class="link-btn">
-                    <i class="fas fa-external-link-alt"></i> GitHub
-                </a>
-            </div>
-            <!-- Espaço para futuras configurações (idioma, atalhos etc.) -->
-        </div>
-        <div class="modal-footer">
-            <button class="action-btn secondary" onclick="closeSettings()">Fechar</button>
-        </div>
-    </div>
-</div>
+          </div>
+          <ol class="tracklist" id="tracklist" aria-label="Faixas do álbum"></ol>
+          <div class="empty-state" id="emptyState" hidden>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" /> <circle cx="18" cy="16" r="3" /> <circle cx="6" cy="19" r="3" /></svg>
+            <p>Nenhuma faixa adicionada</p>
+          </div>
+        </section>
+      </div>
 
-    <script src="script.js"></script>
+      <div class="album-actions">
+        <button class="button button-primary" id="exportButton" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>
+          <span>Exportar informações</span>
+        </button>
+        <button class="button button-secondary clear-button" id="clearButton" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
+          <span>Limpar tudo</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <input type="file" id="coverFile" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" hidden>
+
+  <audio id="audio" preload="metadata"></audio>
+
+  <div class="player" id="player" hidden>
+    <img class="player-cover" id="playerCover" alt="" hidden>
+    <span class="player-cover-icon" id="playerCoverIcon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" /> <circle cx="18" cy="16" r="3" /> <circle cx="6" cy="19" r="3" /></svg></span>
+    <div class="player-info">
+      <span class="player-name" id="playerName"></span>
+      <span class="player-artist" id="playerArtist"></span>
+    </div>
+    <div class="player-controls">
+      <button class="icon-button" id="prevTrack" type="button" aria-label="Faixa anterior"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z" /> <path d="M3 20V4" /></svg></button>
+      <button class="icon-button player-play" id="playPause" type="button" aria-label="Tocar ou pausar">
+        <svg class="icon icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>
+        <svg class="icon icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></svg>
+      </button>
+      <button class="icon-button" id="nextTrack" type="button" aria-label="Próxima faixa"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4v16" /> <path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" /></svg></button>
+    </div>
+    <span class="player-time" id="playerCurrent">0:00</span>
+    <div class="player-progress" id="playerProgress" role="slider" aria-label="Progresso da faixa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+      <div class="player-progress-fill" id="playerProgressFill"></div>
+    </div>
+    <span class="player-time" id="playerTotal">0:00</span>
+  </div>
+
+  <div class="drop-overlay" id="dropOverlay" hidden>
+    <div class="drop-overlay-inner">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg>
+      <p>Solte para adicionar as músicas</p>
+    </div>
+  </div>
+
+  <dialog class="dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+    <div class="dialog-heading">
+      <h2 id="settingsTitle">Configurações</h2>
+      <button class="icon-button" id="closeSettings" type="button" aria-label="Fechar configurações" autofocus>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg>
+      </button>
+    </div>
+    <dl class="settings-list">
+      <div><dt>Versão</dt><dd>v5.3.0</dd></div>
+      <div><dt>Desenvolvedor</dt><dd><a href="https://github.com/akiradv" target="_blank" rel="noopener noreferrer">Akiradv <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a></dd></div>
+      <div>
+        <dt>Tema automático</dt>
+        <dd><button class="switch" id="autoThemeToggle" type="button" role="switch" aria-checked="false" aria-label="Tema automático"><span class="switch-thumb"></span></button></dd>
+      </div>
+    </dl>
+    <div class="shortcuts">
+      <h3>Atalhos de teclado</h3>
+      <ul>
+        <li><kbd>Ctrl</kbd><span>+</span><kbd>S</kbd> Exportar informações</li>
+        <li><kbd>Ctrl</kbd><span>+</span><kbd>,</kbd> Configurações</li>
+        <li><kbd>U</kbd> Selecionar arquivos</li>
+        <li><kbd>Ctrl</kbd><span>+</span><kbd>Z</kbd> Desfazer</li>
+        <li><kbd>Ctrl</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>Z</kbd> Refazer</li>
+      </ul>
+    </div>
+    <div class="dialog-actions"><button class="button button-secondary" id="doneSettings" type="button">Fechar</button></div>
+  </dialog>
+
+  <dialog class="dialog decision-dialog" id="decisionDialog" aria-labelledby="decisionTitle" aria-describedby="decisionDescription">
+    <div class="dialog-heading">
+      <h2 id="decisionTitle"></h2>
+      <button class="icon-button" id="closeDecision" type="button" aria-label="Fechar confirmação">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg>
+      </button>
+    </div>
+    <p class="decision-description" id="decisionDescription"></p>
+    <div class="dialog-actions" id="decisionActions"></div>
+  </dialog>
+
+  <dialog class="dialog" id="renameDialog" aria-labelledby="renameTitle">
+    <form id="renameForm">
+      <div class="dialog-heading">
+        <h2 id="renameTitle">Renomear faixa</h2>
+        <button class="icon-button" id="closeRename" type="button" aria-label="Fechar">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg>
+        </button>
+      </div>
+      <label class="rename-field">
+        <span>Nome da faixa</span>
+        <input id="renameInput" type="text" maxlength="160" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="dialog-actions">
+        <button class="button button-secondary" id="cancelRename" type="button">Cancelar</button>
+        <button class="button button-primary" type="submit">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="coverDialog" aria-labelledby="coverTitle">
+    <div class="dialog-heading">
+      <h2 id="coverTitle">Capa do álbum</h2>
+      <button class="icon-button" id="closeCover" type="button" aria-label="Fechar">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg>
+      </button>
+    </div>
+    <div class="cover-actions">
+      <button class="button button-primary" id="uploadCoverButton" type="button">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg>
+        <span>Enviar imagem</span>
+      </button>
+      <button class="button button-secondary" id="removeCoverButton" type="button">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
+        <span>Remover capa</span>
+      </button>
+    </div>
+  </dialog>
+
+  <dialog class="dialog export-dialog" id="exportDialog" aria-labelledby="exportTitle">
+    <div class="dialog-heading">
+      <h2 id="exportTitle">Exportar informações</h2>
+      <button class="icon-button" id="closeExport" type="button" aria-label="Fechar">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg>
+      </button>
+    </div>
+    <textarea class="export-preview" id="exportPreview" readonly spellcheck="false" aria-label="Conteúdo do arquivo JSON"></textarea>
+    <div class="dialog-actions">
+      <button class="button button-secondary" id="copyExportButton" type="button">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
+        <span>Copiar</span>
+      </button>
+      <button class="button button-secondary" id="pngExportButton" type="button">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg>
+        <span>Baixar imagem</span>
+      </button>
+      <button class="button button-primary" id="downloadExportButton" type="button">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>
+        <span>Baixar JSON</span>
+      </button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+    <span id="toastMessage"></span>
+  </div>
 </body>
 </html>
